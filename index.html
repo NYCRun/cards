@@ -41,8 +41,94 @@
         -webkit-font-smoothing: antialiased;
       }
 
+      .celebration {
+        position: fixed;
+        z-index: 2;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .confetti {
+        position: absolute;
+        top: var(--top);
+        left: var(--left);
+        width: 0.28rem;
+        height: 0.58rem;
+        border-radius: 1px;
+        background: var(--confetti-color);
+        opacity: 0.42;
+      }
+
+      .firework {
+        position: absolute;
+        width: 3.4rem;
+        aspect-ratio: 1;
+        opacity: 0.28;
+        background: repeating-conic-gradient(
+          from 0deg,
+          transparent 0deg 27deg,
+          var(--spark-color) 27deg 29deg,
+          transparent 29deg 45deg
+        );
+        -webkit-mask: radial-gradient(circle, transparent 0 17%, #000 20% 100%);
+        mask: radial-gradient(circle, transparent 0 17%, #000 20% 100%);
+      }
+
+      .firework::after {
+        position: absolute;
+        inset: 47%;
+        border-radius: 50%;
+        background: var(--spark-color);
+        content: "";
+      }
+
+      .firework-left {
+        top: 13%;
+        left: 5%;
+        --spark-color: var(--gold);
+      }
+
+      .firework-right {
+        top: 20%;
+        right: 5%;
+        width: 2.8rem;
+        --spark-color: var(--forest);
+      }
+
+      .firework-bottom {
+        right: 11%;
+        bottom: 8%;
+        width: 2.4rem;
+        --spark-color: #9a5c50;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .confetti {
+          animation: confetti-float var(--duration) ease-in-out var(--delay) infinite alternate;
+        }
+
+        .firework {
+          animation: firework-twinkle 3.6s ease-in-out var(--delay) infinite alternate;
+        }
+      }
+
+      @keyframes confetti-float {
+        to {
+          transform: translate3d(var(--drift), 1.1rem, 0) rotate(150deg);
+        }
+      }
+
+      @keyframes firework-twinkle {
+        to {
+          opacity: 0.52;
+          transform: scale(1.08);
+        }
+      }
+
       .card {
         position: relative;
+        z-index: 1;
         width: min(100%, 42rem);
         overflow: hidden;
         padding: clamp(2.5rem, 9vw, 5.25rem) clamp(1.5rem, 8vw, 4.5rem);
@@ -177,6 +263,44 @@
         font-style: italic;
       }
 
+      .jingle-control {
+        margin: 1.5rem auto 0;
+      }
+
+      .jingle-button {
+        min-height: 2.75rem;
+        padding: 0.7rem 1.1rem;
+        border: 1px solid var(--forest);
+        border-radius: 999px;
+        background: var(--forest);
+        color: var(--paper);
+        cursor: pointer;
+        font: inherit;
+        font-size: 0.88rem;
+        font-weight: 600;
+      }
+
+      .jingle-button:hover:not(:disabled) {
+        background: var(--ink);
+      }
+
+      .jingle-button:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 3px;
+      }
+
+      .jingle-button:disabled {
+        cursor: wait;
+        opacity: 0.75;
+      }
+
+      .jingle-status {
+        min-height: 1.2em;
+        margin: 0.6rem 0 0;
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
       @media (max-width: 480px) {
         body {
           padding: 0.9rem;
@@ -193,10 +317,29 @@
         *::after {
           scroll-behavior: auto !important;
         }
+
+        .confetti,
+        .firework {
+          animation: none !important;
+        }
       }
     </style>
   </head>
   <body>
+    <div class="celebration" aria-hidden="true">
+      <span class="firework firework-left" style="--delay: -1.2s"></span>
+      <span class="firework firework-right" style="--delay: -2.4s"></span>
+      <span class="firework firework-bottom" style="--delay: -0.7s"></span>
+      <span class="confetti" style="--left: 6%; --top: 18%; --drift: 0.7rem; --duration: 6.4s; --delay: -2s; --confetti-color: #85652d"></span>
+      <span class="confetti" style="--left: 15%; --top: 64%; --drift: -0.6rem; --duration: 7.8s; --delay: -4s; --confetti-color: #345746"></span>
+      <span class="confetti" style="--left: 28%; --top: 8%; --drift: 0.8rem; --duration: 6.9s; --delay: -1s; --confetti-color: #9a5c50"></span>
+      <span class="confetti" style="--left: 39%; --top: 87%; --drift: -0.5rem; --duration: 8.2s; --delay: -5s; --confetti-color: #82927b"></span>
+      <span class="confetti" style="--left: 52%; --top: 12%; --drift: 0.6rem; --duration: 7.2s; --delay: -3s; --confetti-color: #85652d"></span>
+      <span class="confetti" style="--left: 64%; --top: 76%; --drift: -0.8rem; --duration: 6.6s; --delay: -6s; --confetti-color: #345746"></span>
+      <span class="confetti" style="--left: 76%; --top: 23%; --drift: 0.5rem; --duration: 8.4s; --delay: -2.5s; --confetti-color: #9a5c50"></span>
+      <span class="confetti" style="--left: 88%; --top: 57%; --drift: -0.7rem; --duration: 7.1s; --delay: -4.5s; --confetti-color: #82927b"></span>
+      <span class="confetti" style="--left: 95%; --top: 35%; --drift: 0.6rem; --duration: 6.8s; --delay: -3.5s; --confetti-color: #85652d"></span>
+    </div>
     <main class="card" aria-labelledby="card-title">
       <div class="ornament" aria-hidden="true"></div>
       <p class="eyebrow">A little note for you</p>
@@ -209,7 +352,72 @@
         mostest! Thank you for being so kind to everyone. And thank you for
         being here for us.
       </p>
-      <p class="signoff">With love and warmest wishes, -Wan</p>
+      <p class="signoff">With love and warmest wishes, please enjoy a boba tea and movie night! -Wan</p>
+      <div class="jingle-control">
+        <button class="jingle-button" id="play-jingle" type="button">Play a short Christmas jingle</button>
+        <p class="jingle-status" id="jingle-status" role="status" aria-live="polite" aria-atomic="true"></p>
+      </div>
     </main>
+    <script>
+      const playButton = document.querySelector("#play-jingle");
+      const jingleStatus = document.querySelector("#jingle-status");
+      const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+      const jingleNotes = [392, 494, 587, 494, 440, 523, 659, 587, 392];
+      const noteDuration = 0.22;
+      const noteSpacing = 0.26;
+
+      function scheduleNote(context, frequency, startTime) {
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(frequency, startTime);
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.exponentialRampToValueAtTime(0.075, startTime + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + noteDuration);
+        oscillator.connect(gain);
+        gain.connect(context.destination);
+        oscillator.start(startTime);
+        oscillator.stop(startTime + noteDuration);
+      }
+
+      playButton.addEventListener("click", async () => {
+        if (!AudioContextConstructor) {
+          jingleStatus.textContent = "Audio playback is not supported in this browser.";
+          return;
+        }
+
+        playButton.disabled = true;
+        jingleStatus.textContent = "Playing a short original Christmas jingle.";
+        let context;
+
+        try {
+          context = new AudioContextConstructor();
+          await context.resume();
+          const startTime = context.currentTime + 0.025;
+          jingleNotes.forEach((frequency, index) => {
+            scheduleNote(context, frequency, startTime + index * noteSpacing);
+          });
+
+          window.setTimeout(() => {
+            context.close().then(
+              () => {
+                playButton.disabled = false;
+                jingleStatus.textContent = "";
+              },
+              () => {
+                playButton.disabled = false;
+                jingleStatus.textContent = "";
+              }
+            );
+          }, jingleNotes.length * noteSpacing * 1000 + 100);
+        } catch (error) {
+          playButton.disabled = false;
+          jingleStatus.textContent = "Audio playback could not start. Please try again.";
+          if (context && context.state !== "closed") {
+            await context.close();
+          }
+        }
+      });
+    </script>
   </body>
 </html>
