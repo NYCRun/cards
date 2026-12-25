@@ -51,7 +51,7 @@
 
       .snowfall {
         position: fixed;
-        z-index: 2;
+        z-index: 1;
         inset: 0;
         overflow: hidden;
         pointer-events: none;
@@ -65,8 +65,11 @@
         height: var(--size);
         border-radius: 50%;
         background: #fff;
-        box-shadow: 0 0 2px 1px rgb(255 255 255 / 60%), 0 0 4px rgb(38 59 50 / 14%);
-        opacity: 0.42;
+        box-shadow:
+          0 0 0 1px rgb(255 255 255 / 70%),
+          0 0 7px 3px rgb(235 252 255 / 78%),
+          0 0 14px rgb(200 235 242 / 48%);
+        opacity: 0.88;
       }
 
       .firework {
@@ -124,18 +127,18 @@
 
       @keyframes snowfall {
         0% {
-          transform: translate3d(0, -8vh, 0);
+          transform: translate3d(0, -12vh, 0);
           opacity: 0;
         }
 
-        12%,
-        88% {
-          opacity: 0.48;
+        8%,
+        90% {
+          opacity: 0.88;
         }
 
         100% {
-          transform: translate3d(var(--drift), 105vh, 0);
-          opacity: 0.2;
+          transform: translate3d(var(--drift), 110vh, 0);
+          opacity: 0.3;
         }
       }
 
@@ -148,7 +151,7 @@
 
       .card {
         position: relative;
-        z-index: 1;
+        z-index: 2;
         width: min(100%, 42rem);
         overflow: hidden;
         padding: clamp(2.5rem, 9vw, 5.25rem) clamp(1.5rem, 8vw, 4.5rem);
@@ -319,17 +322,6 @@
         opacity: 0.75;
       }
 
-      .motion-toggle {
-        display: none;
-        margin: 0;
-        background: transparent;
-        color: var(--forest);
-      }
-
-      .motion-toggle:hover:not(:disabled) {
-        background: var(--ground);
-      }
-
       .jingle-status {
         flex-basis: 100%;
         min-height: 1.2em;
@@ -354,18 +346,6 @@
         *::after {
           scroll-behavior: auto !important;
         }
-
-        .motion-toggle {
-          display: inline-flex;
-        }
-
-        .celebration.motion-enabled .firework {
-          animation: firework-twinkle 3.6s ease-in-out var(--delay) infinite alternate;
-        }
-
-        .snowfall.motion-enabled .snowflake {
-          animation: snowfall var(--duration) linear var(--delay) infinite;
-        }
       }
     </style>
   </head>
@@ -380,7 +360,6 @@
       <div class="jingle-control">
         <audio id="card-music" src="assets/christmas-jingle.mp3" preload="auto" hidden></audio>
         <button class="jingle-button" id="music-toggle" type="button">Play Christmas music</button>
-        <button class="jingle-button motion-toggle" id="motion-toggle" type="button" aria-pressed="false">Animate snowfall</button>
         <p class="jingle-status" id="jingle-status" role="status" aria-live="polite" aria-atomic="true"></p>
       </div>
       <p class="eyebrow">A little note for you</p>
@@ -396,29 +375,35 @@
       <p class="signoff">With love and warmest wishes, please enjoy a boba tea and movie night! -Wan</p>
     </main>
     <div class="snowfall" aria-hidden="true">
-      <span class="snowflake" style="--left: 5%; --top: 4%; --size: 3px; --drift: 1.3rem; --duration: 11s; --delay: -2s"></span>
-      <span class="snowflake" style="--left: 14%; --top: 22%; --size: 4px; --drift: -1rem; --duration: 13s; --delay: -7s"></span>
-      <span class="snowflake" style="--left: 26%; --top: 48%; --size: 2px; --drift: 1.1rem; --duration: 12s; --delay: -4s"></span>
-      <span class="snowflake" style="--left: 38%; --top: 72%; --size: 3px; --drift: -0.8rem; --duration: 14s; --delay: -9s"></span>
-      <span class="snowflake" style="--left: 51%; --top: 10%; --size: 4px; --drift: 0.9rem; --duration: 12s; --delay: -5s"></span>
-      <span class="snowflake" style="--left: 63%; --top: 36%; --size: 2px; --drift: -1.2rem; --duration: 13s; --delay: -1s"></span>
-      <span class="snowflake" style="--left: 75%; --top: 61%; --size: 3px; --drift: 1rem; --duration: 11s; --delay: -8s"></span>
-      <span class="snowflake" style="--left: 87%; --top: 84%; --size: 4px; --drift: -0.9rem; --duration: 14s; --delay: -3s"></span>
-      <span class="snowflake" style="--left: 95%; --top: 28%; --size: 2px; --drift: 0.8rem; --duration: 12s; --delay: -6s"></span>
+      <span class="snowflake" style="--left: 1%; --top: 2%; --size: 8px; --drift: 2rem; --duration: 12s; --delay: -2s"></span>
+      <span class="snowflake" style="--left: 2%; --top: 14%; --size: 5px; --drift: -1.6rem; --duration: 15s; --delay: -9s"></span>
+      <span class="snowflake" style="--left: 1.5%; --top: 27%; --size: 7px; --drift: 1.8rem; --duration: 13s; --delay: -5s"></span>
+      <span class="snowflake" style="--left: 3%; --top: 40%; --size: 9px; --drift: -2.2rem; --duration: 16s; --delay: -10s"></span>
+      <span class="snowflake" style="--left: 2%; --top: 53%; --size: 6px; --drift: 1.5rem; --duration: 12s; --delay: -3s"></span>
+      <span class="snowflake" style="--left: 1%; --top: 66%; --size: 8px; --drift: -1.8rem; --duration: 14s; --delay: -11s"></span>
+      <span class="snowflake" style="--left: 2.5%; --top: 79%; --size: 5px; --drift: 2.4rem; --duration: 15s; --delay: -6s"></span>
+      <span class="snowflake" style="--left: 1%; --top: 92%; --size: 7px; --drift: -1.6rem; --duration: 13s; --delay: -8s"></span>
+      <span class="snowflake" style="--left: 97%; --top: 8%; --size: 7px; --drift: -2rem; --duration: 14s; --delay: -4s"></span>
+      <span class="snowflake" style="--left: 98%; --top: 20%; --size: 8px; --drift: 1.8rem; --duration: 12s; --delay: -7s"></span>
+      <span class="snowflake" style="--left: 96%; --top: 33%; --size: 5px; --drift: -1.5rem; --duration: 16s; --delay: -12s"></span>
+      <span class="snowflake" style="--left: 98%; --top: 46%; --size: 7px; --drift: 2.2rem; --duration: 13s; --delay: -1s"></span>
+      <span class="snowflake" style="--left: 97%; --top: 58%; --size: 9px; --drift: -1.8rem; --duration: 15s; --delay: -9s"></span>
+      <span class="snowflake" style="--left: 98%; --top: 71%; --size: 6px; --drift: 1.6rem; --duration: 12s; --delay: -5s"></span>
+      <span class="snowflake" style="--left: 96%; --top: 84%; --size: 8px; --drift: -2.4rem; --duration: 14s; --delay: -10s"></span>
+      <span class="snowflake" style="--left: 98%; --top: 96%; --size: 5px; --drift: 1.5rem; --duration: 16s; --delay: -3s"></span>
+      <span class="snowflake" style="--left: 12%; --top: 10%; --size: 6px; --drift: 1.5rem; --duration: 13s; --delay: -6s"></span>
+      <span class="snowflake" style="--left: 15%; --top: 32%; --size: 8px; --drift: -1.8rem; --duration: 15s; --delay: -2s"></span>
+      <span class="snowflake" style="--left: 11%; --top: 56%; --size: 5px; --drift: 2.2rem; --duration: 12s; --delay: -8s"></span>
+      <span class="snowflake" style="--left: 14%; --top: 80%; --size: 7px; --drift: -1.5rem; --duration: 14s; --delay: -4s"></span>
+      <span class="snowflake" style="--left: 86%; --top: 16%; --size: 7px; --drift: -1.6rem; --duration: 16s; --delay: -7s"></span>
+      <span class="snowflake" style="--left: 89%; --top: 39%; --size: 5px; --drift: 2rem; --duration: 13s; --delay: -11s"></span>
+      <span class="snowflake" style="--left: 85%; --top: 63%; --size: 8px; --drift: -2.2rem; --duration: 15s; --delay: -5s"></span>
+      <span class="snowflake" style="--left: 88%; --top: 87%; --size: 6px; --drift: 1.8rem; --duration: 12s; --delay: -9s"></span>
     </div>
     <script>
       const music = document.querySelector("#card-music");
       const musicToggle = document.querySelector("#music-toggle");
       const musicStatus = document.querySelector("#jingle-status");
-      const celebration = document.querySelector(".celebration");
-      const snowfall = document.querySelector(".snowfall");
-      const motionToggle = document.querySelector("#motion-toggle");
-
-      motionToggle.addEventListener("click", () => {
-        const enabled = snowfall.classList.toggle("motion-enabled");
-        celebration.classList.toggle("motion-enabled", enabled);
-        motionToggle.setAttribute("aria-pressed", String(enabled));
-      });
 
       async function startMusic(isAutoplayAttempt = false) {
         musicToggle.disabled = true;
