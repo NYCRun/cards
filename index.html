@@ -43,7 +43,7 @@
 
       .celebration {
         position: fixed;
-        z-index: 2;
+        z-index: 0;
         inset: 0;
         overflow: hidden;
         pointer-events: none;
@@ -53,11 +53,11 @@
         position: absolute;
         top: var(--top);
         left: var(--left);
-        width: 0.28rem;
-        height: 0.58rem;
+        width: 0.32rem;
+        height: 0.68rem;
         border-radius: 1px;
         background: var(--confetti-color);
-        opacity: 0.42;
+        opacity: 0.5;
       }
 
       .firework {
@@ -105,7 +105,7 @@
 
       @media (prefers-reduced-motion: no-preference) {
         .confetti {
-          animation: confetti-float var(--duration) ease-in-out var(--delay) infinite alternate;
+          animation: confetti-fall var(--duration) linear var(--delay) infinite;
         }
 
         .firework {
@@ -113,9 +113,20 @@
         }
       }
 
-      @keyframes confetti-float {
-        to {
-          transform: translate3d(var(--drift), 1.1rem, 0) rotate(150deg);
+      @keyframes confetti-fall {
+        0% {
+          transform: translate3d(0, -12vh, 0) rotate(0deg);
+          opacity: 0;
+        }
+
+        10%,
+        90% {
+          opacity: 0.55;
+        }
+
+        100% {
+          transform: translate3d(var(--drift), 108vh, 0) rotate(360deg);
+          opacity: 0;
         }
       }
 
@@ -294,6 +305,17 @@
         opacity: 0.75;
       }
 
+      .motion-toggle {
+        display: none;
+        margin: 0.75rem auto 0;
+        background: transparent;
+        color: var(--forest);
+      }
+
+      .motion-toggle:hover:not(:disabled) {
+        background: var(--ground);
+      }
+
       .jingle-status {
         min-height: 1.2em;
         margin: 0.6rem 0 0;
@@ -318,9 +340,16 @@
           scroll-behavior: auto !important;
         }
 
-        .confetti,
-        .firework {
-          animation: none !important;
+        .motion-toggle {
+          display: inline-flex;
+        }
+
+        .celebration.motion-enabled .confetti {
+          animation: confetti-fall var(--duration) linear var(--delay) infinite;
+        }
+
+        .celebration.motion-enabled .firework {
+          animation: firework-twinkle 3.6s ease-in-out var(--delay) infinite alternate;
         }
       }
     </style>
@@ -330,15 +359,15 @@
       <span class="firework firework-left" style="--delay: -1.2s"></span>
       <span class="firework firework-right" style="--delay: -2.4s"></span>
       <span class="firework firework-bottom" style="--delay: -0.7s"></span>
-      <span class="confetti" style="--left: 6%; --top: 18%; --drift: 0.7rem; --duration: 6.4s; --delay: -2s; --confetti-color: #85652d"></span>
-      <span class="confetti" style="--left: 15%; --top: 64%; --drift: -0.6rem; --duration: 7.8s; --delay: -4s; --confetti-color: #345746"></span>
-      <span class="confetti" style="--left: 28%; --top: 8%; --drift: 0.8rem; --duration: 6.9s; --delay: -1s; --confetti-color: #9a5c50"></span>
-      <span class="confetti" style="--left: 39%; --top: 87%; --drift: -0.5rem; --duration: 8.2s; --delay: -5s; --confetti-color: #82927b"></span>
-      <span class="confetti" style="--left: 52%; --top: 12%; --drift: 0.6rem; --duration: 7.2s; --delay: -3s; --confetti-color: #85652d"></span>
-      <span class="confetti" style="--left: 64%; --top: 76%; --drift: -0.8rem; --duration: 6.6s; --delay: -6s; --confetti-color: #345746"></span>
-      <span class="confetti" style="--left: 76%; --top: 23%; --drift: 0.5rem; --duration: 8.4s; --delay: -2.5s; --confetti-color: #9a5c50"></span>
-      <span class="confetti" style="--left: 88%; --top: 57%; --drift: -0.7rem; --duration: 7.1s; --delay: -4.5s; --confetti-color: #82927b"></span>
-      <span class="confetti" style="--left: 95%; --top: 35%; --drift: 0.6rem; --duration: 6.8s; --delay: -3.5s; --confetti-color: #85652d"></span>
+      <span class="confetti" style="--left: 2%; --top: 8%; --drift: 0.7rem; --duration: 8.4s; --delay: -2s; --confetti-color: #85652d"></span>
+      <span class="confetti" style="--left: 4%; --top: 37%; --drift: -0.6rem; --duration: 9.2s; --delay: -4s; --confetti-color: #345746"></span>
+      <span class="confetti" style="--left: 6%; --top: 68%; --drift: 0.8rem; --duration: 8.8s; --delay: -1s; --confetti-color: #9a5c50"></span>
+      <span class="confetti" style="--left: 3%; --top: 88%; --drift: -0.5rem; --duration: 9.6s; --delay: -5s; --confetti-color: #82927b"></span>
+      <span class="confetti" style="--left: 94%; --top: 14%; --drift: 0.6rem; --duration: 8.6s; --delay: -3s; --confetti-color: #85652d"></span>
+      <span class="confetti" style="--left: 96%; --top: 43%; --drift: -0.8rem; --duration: 9.4s; --delay: -6s; --confetti-color: #345746"></span>
+      <span class="confetti" style="--left: 98%; --top: 72%; --drift: 0.5rem; --duration: 8.2s; --delay: -2.5s; --confetti-color: #9a5c50"></span>
+      <span class="confetti" style="--left: 97%; --top: 92%; --drift: -0.7rem; --duration: 9s; --delay: -4.5s; --confetti-color: #82927b"></span>
+      <span class="confetti" style="--left: 5%; --top: 22%; --drift: 0.6rem; --duration: 8.7s; --delay: -3.5s; --confetti-color: #85652d"></span>
     </div>
     <main class="card" aria-labelledby="card-title">
       <div class="ornament" aria-hidden="true"></div>
@@ -356,6 +385,7 @@
       <div class="jingle-control">
         <audio id="card-music" src="assets/christmas-jingle.mp3" preload="auto" hidden></audio>
         <button class="jingle-button" id="music-toggle" type="button">Play Christmas music</button>
+        <button class="jingle-button motion-toggle" id="motion-toggle" type="button" aria-pressed="false">Animate confetti</button>
         <p class="jingle-status" id="jingle-status" role="status" aria-live="polite" aria-atomic="true"></p>
       </div>
     </main>
@@ -363,6 +393,13 @@
       const music = document.querySelector("#card-music");
       const musicToggle = document.querySelector("#music-toggle");
       const musicStatus = document.querySelector("#jingle-status");
+      const celebration = document.querySelector(".celebration");
+      const motionToggle = document.querySelector("#motion-toggle");
+
+      motionToggle.addEventListener("click", () => {
+        const enabled = celebration.classList.toggle("motion-enabled");
+        motionToggle.setAttribute("aria-pressed", String(enabled));
+      });
 
       async function startMusic(isAutoplayAttempt = false) {
         musicToggle.disabled = true;
