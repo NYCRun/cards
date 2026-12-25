@@ -49,15 +49,24 @@
         pointer-events: none;
       }
 
-      .confetti {
+      .snowfall {
+        position: fixed;
+        z-index: 2;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .snowflake {
         position: absolute;
         top: var(--top);
         left: var(--left);
-        width: 0.32rem;
-        height: 0.68rem;
-        border-radius: 1px;
-        background: var(--confetti-color);
-        opacity: 0.5;
+        width: var(--size);
+        height: var(--size);
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 0 2px 1px rgb(255 255 255 / 60%), 0 0 4px rgb(38 59 50 / 14%);
+        opacity: 0.42;
       }
 
       .firework {
@@ -104,8 +113,8 @@
       }
 
       @media (prefers-reduced-motion: no-preference) {
-        .confetti {
-          animation: confetti-fall var(--duration) linear var(--delay) infinite;
+        .snowflake {
+          animation: snowfall var(--duration) linear var(--delay) infinite;
         }
 
         .firework {
@@ -113,20 +122,20 @@
         }
       }
 
-      @keyframes confetti-fall {
+      @keyframes snowfall {
         0% {
-          transform: translate3d(0, -12vh, 0) rotate(0deg);
+          transform: translate3d(0, -8vh, 0);
           opacity: 0;
         }
 
-        10%,
-        90% {
-          opacity: 0.55;
+        12%,
+        88% {
+          opacity: 0.48;
         }
 
         100% {
-          transform: translate3d(var(--drift), 108vh, 0) rotate(360deg);
-          opacity: 0;
+          transform: translate3d(var(--drift), 105vh, 0);
+          opacity: 0.2;
         }
       }
 
@@ -344,12 +353,12 @@
           display: inline-flex;
         }
 
-        .celebration.motion-enabled .confetti {
-          animation: confetti-fall var(--duration) linear var(--delay) infinite;
-        }
-
         .celebration.motion-enabled .firework {
           animation: firework-twinkle 3.6s ease-in-out var(--delay) infinite alternate;
+        }
+
+        .snowfall.motion-enabled .snowflake {
+          animation: snowfall var(--duration) linear var(--delay) infinite;
         }
       }
     </style>
@@ -359,15 +368,6 @@
       <span class="firework firework-left" style="--delay: -1.2s"></span>
       <span class="firework firework-right" style="--delay: -2.4s"></span>
       <span class="firework firework-bottom" style="--delay: -0.7s"></span>
-      <span class="confetti" style="--left: 2%; --top: 8%; --drift: 0.7rem; --duration: 8.4s; --delay: -2s; --confetti-color: #85652d"></span>
-      <span class="confetti" style="--left: 4%; --top: 37%; --drift: -0.6rem; --duration: 9.2s; --delay: -4s; --confetti-color: #345746"></span>
-      <span class="confetti" style="--left: 6%; --top: 68%; --drift: 0.8rem; --duration: 8.8s; --delay: -1s; --confetti-color: #9a5c50"></span>
-      <span class="confetti" style="--left: 3%; --top: 88%; --drift: -0.5rem; --duration: 9.6s; --delay: -5s; --confetti-color: #82927b"></span>
-      <span class="confetti" style="--left: 94%; --top: 14%; --drift: 0.6rem; --duration: 8.6s; --delay: -3s; --confetti-color: #85652d"></span>
-      <span class="confetti" style="--left: 96%; --top: 43%; --drift: -0.8rem; --duration: 9.4s; --delay: -6s; --confetti-color: #345746"></span>
-      <span class="confetti" style="--left: 98%; --top: 72%; --drift: 0.5rem; --duration: 8.2s; --delay: -2.5s; --confetti-color: #9a5c50"></span>
-      <span class="confetti" style="--left: 97%; --top: 92%; --drift: -0.7rem; --duration: 9s; --delay: -4.5s; --confetti-color: #82927b"></span>
-      <span class="confetti" style="--left: 5%; --top: 22%; --drift: 0.6rem; --duration: 8.7s; --delay: -3.5s; --confetti-color: #85652d"></span>
     </div>
     <main class="card" aria-labelledby="card-title">
       <div class="ornament" aria-hidden="true"></div>
@@ -385,19 +385,32 @@
       <div class="jingle-control">
         <audio id="card-music" src="assets/christmas-jingle.mp3" preload="auto" hidden></audio>
         <button class="jingle-button" id="music-toggle" type="button">Play Christmas music</button>
-        <button class="jingle-button motion-toggle" id="motion-toggle" type="button" aria-pressed="false">Animate confetti</button>
+        <button class="jingle-button motion-toggle" id="motion-toggle" type="button" aria-pressed="false">Animate snowfall</button>
         <p class="jingle-status" id="jingle-status" role="status" aria-live="polite" aria-atomic="true"></p>
       </div>
     </main>
+    <div class="snowfall" aria-hidden="true">
+      <span class="snowflake" style="--left: 5%; --top: 4%; --size: 3px; --drift: 1.3rem; --duration: 11s; --delay: -2s"></span>
+      <span class="snowflake" style="--left: 14%; --top: 22%; --size: 4px; --drift: -1rem; --duration: 13s; --delay: -7s"></span>
+      <span class="snowflake" style="--left: 26%; --top: 48%; --size: 2px; --drift: 1.1rem; --duration: 12s; --delay: -4s"></span>
+      <span class="snowflake" style="--left: 38%; --top: 72%; --size: 3px; --drift: -0.8rem; --duration: 14s; --delay: -9s"></span>
+      <span class="snowflake" style="--left: 51%; --top: 10%; --size: 4px; --drift: 0.9rem; --duration: 12s; --delay: -5s"></span>
+      <span class="snowflake" style="--left: 63%; --top: 36%; --size: 2px; --drift: -1.2rem; --duration: 13s; --delay: -1s"></span>
+      <span class="snowflake" style="--left: 75%; --top: 61%; --size: 3px; --drift: 1rem; --duration: 11s; --delay: -8s"></span>
+      <span class="snowflake" style="--left: 87%; --top: 84%; --size: 4px; --drift: -0.9rem; --duration: 14s; --delay: -3s"></span>
+      <span class="snowflake" style="--left: 95%; --top: 28%; --size: 2px; --drift: 0.8rem; --duration: 12s; --delay: -6s"></span>
+    </div>
     <script>
       const music = document.querySelector("#card-music");
       const musicToggle = document.querySelector("#music-toggle");
       const musicStatus = document.querySelector("#jingle-status");
       const celebration = document.querySelector(".celebration");
+      const snowfall = document.querySelector(".snowfall");
       const motionToggle = document.querySelector("#motion-toggle");
 
       motionToggle.addEventListener("click", () => {
-        const enabled = celebration.classList.toggle("motion-enabled");
+        const enabled = snowfall.classList.toggle("motion-enabled");
+        celebration.classList.toggle("motion-enabled", enabled);
         motionToggle.setAttribute("aria-pressed", String(enabled));
       });
 
