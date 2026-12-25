@@ -354,70 +354,60 @@
       </p>
       <p class="signoff">With love and warmest wishes, please enjoy a boba tea and movie night! -Wan</p>
       <div class="jingle-control">
-        <button class="jingle-button" id="play-jingle" type="button">Play a short Christmas jingle</button>
+        <audio id="card-music" src="assets/christmas-jingle.mp3" preload="auto" hidden></audio>
+        <button class="jingle-button" id="music-toggle" type="button">Play Christmas music</button>
         <p class="jingle-status" id="jingle-status" role="status" aria-live="polite" aria-atomic="true"></p>
       </div>
     </main>
     <script>
-      const playButton = document.querySelector("#play-jingle");
-      const jingleStatus = document.querySelector("#jingle-status");
-      const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
-      const jingleNotes = [392, 494, 587, 494, 440, 523, 659, 587, 392];
-      const noteDuration = 0.22;
-      const noteSpacing = 0.26;
+      const music = document.querySelector("#card-music");
+      const musicToggle = document.querySelector("#music-toggle");
+      const musicStatus = document.querySelector("#jingle-status");
 
-      function scheduleNote(context, frequency, startTime) {
-        const oscillator = context.createOscillator();
-        const gain = context.createGain();
-        oscillator.type = "sine";
-        oscillator.frequency.setValueAtTime(frequency, startTime);
-        gain.gain.setValueAtTime(0.001, startTime);
-        gain.gain.exponentialRampToValueAtTime(0.075, startTime + 0.025);
-        gain.gain.exponentialRampToValueAtTime(0.001, startTime + noteDuration);
-        oscillator.connect(gain);
-        gain.connect(context.destination);
-        oscillator.start(startTime);
-        oscillator.stop(startTime + noteDuration);
+      async function startMusic(isAutoplayAttempt = false) {
+        musicToggle.disabled = true;
+        try {
+          await music.play();
+          musicToggle.textContent = "Stop Christmas music";
+          musicStatus.textContent = "";
+        } catch (error) {
+          musicToggle.textContent = "Play Christmas music";
+          if (music.error) {
+            musicStatus.textContent = "The Christmas music could not be loaded. Please try again later.";
+          } else if (isAutoplayAttempt && error.name === "NotAllowedError") {
+            musicStatus.textContent = "Autoplay was blocked. Select Play Christmas music to start the track.";
+          } else {
+            musicStatus.textContent = "Music could not start. Select Play Christmas music to try again.";
+          }
+        } finally {
+          musicToggle.disabled = false;
+        }
       }
 
-      playButton.addEventListener("click", async () => {
-        if (!AudioContextConstructor) {
-          jingleStatus.textContent = "Audio playback is not supported in this browser.";
+      musicToggle.addEventListener("click", () => {
+        if (!music.paused) {
+          music.pause();
+          music.currentTime = 0;
+          musicToggle.textContent = "Play Christmas music";
+          musicStatus.textContent = "Music stopped. Select Play to restart.";
           return;
         }
 
-        playButton.disabled = true;
-        jingleStatus.textContent = "Playing a short original Christmas jingle.";
-        let context;
-
-        try {
-          context = new AudioContextConstructor();
-          await context.resume();
-          const startTime = context.currentTime + 0.025;
-          jingleNotes.forEach((frequency, index) => {
-            scheduleNote(context, frequency, startTime + index * noteSpacing);
-          });
-
-          window.setTimeout(() => {
-            context.close().then(
-              () => {
-                playButton.disabled = false;
-                jingleStatus.textContent = "";
-              },
-              () => {
-                playButton.disabled = false;
-                jingleStatus.textContent = "";
-              }
-            );
-          }, jingleNotes.length * noteSpacing * 1000 + 100);
-        } catch (error) {
-          playButton.disabled = false;
-          jingleStatus.textContent = "Audio playback could not start. Please try again.";
-          if (context && context.state !== "closed") {
-            await context.close();
-          }
-        }
+        startMusic();
       });
+
+      music.addEventListener("ended", () => {
+        musicToggle.textContent = "Play Christmas music";
+        musicStatus.textContent = "The track ended. Select Play to listen again.";
+      });
+
+      music.addEventListener("error", () => {
+        musicToggle.disabled = false;
+        musicToggle.textContent = "Play Christmas music";
+        musicStatus.textContent = "The Christmas music could not be loaded. Please try again later.";
+      });
+
+      startMusic(true);
     </script>
   </body>
 </html>
